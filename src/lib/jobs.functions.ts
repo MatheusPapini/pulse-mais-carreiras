@@ -35,7 +35,7 @@ const listSchema = z.object({
 export type JobFilters = z.infer<typeof listSchema>;
 
 export const listOpenJobs = createServerFn({ method: "GET" })
-  .inputValidator((data: unknown) => listSchema.parse(data ?? {}))
+  .validator((data: unknown) => listSchema.parse(data ?? {}))
   .handler(async ({ data }) => {
     const supabase = publicClient();
     let query = supabase
@@ -56,7 +56,7 @@ export const listOpenJobs = createServerFn({ method: "GET" })
   });
 
 export const getOpenJob = createServerFn({ method: "GET" })
-  .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
+  .validator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data }) => {
     const supabase = publicClient();
     const { data: job, error } = await supabase
