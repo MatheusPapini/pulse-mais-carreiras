@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Two account types (`empresa`, `candidato`) live in `public.user_roles`, assigned once by the `handle_new_user` trigger from signup metadata; never derive permissions from editable profile fields.
+- Permission rules (who posts jobs, who applies, who sees applicants) are enforced by RLS; UI role gates (`RoleGate`) are convenience only.
+- Public job listings/details are read via `createServerFn` with a publishable-key client (`src/lib/jobs.functions.ts`) so they SSR with SEO heads; signed-in dashboards query the browser client directly under `_authenticated` (client-only).
+- Visual tokens (navy, yellow, green, Poppins) live in `src/styles.css`; components use semantic classes only.
