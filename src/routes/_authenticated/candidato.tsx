@@ -232,7 +232,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (form.full_name.trim().length < 2) return toast.error("Informe seu nome");
+    if (form.full_name.trim().length < 2) { toast.error("Informe seu nome"); return; }
     save.mutate();
   }
 

@@ -309,7 +309,7 @@ function CompanyProfileForm({ company }: { company: Company }) {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (form.name.trim().length < 2) return toast.error("Informe o nome da empresa");
+    if (form.name.trim().length < 2) { toast.error("Informe o nome da empresa"); return; }
     save.mutate();
   }
 
