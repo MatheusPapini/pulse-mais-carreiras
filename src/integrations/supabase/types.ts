@@ -14,16 +14,232 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      applications: {
+        Row: {
+          candidate_id: string
+          cover_letter: string
+          created_at: string
+          id: string
+          job_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          candidate_id: string
+          cover_letter?: string
+          created_at?: string
+          id?: string
+          job_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          candidate_id?: string
+          cover_letter?: string
+          created_at?: string
+          id?: string
+          job_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_candidate_id_fkey"
+            columns: ["candidate_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      companies: {
+        Row: {
+          city: string | null
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          sector: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          id: string
+          name: string
+          sector?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          sector?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "companies_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          benefits: string
+          company_id: string
+          contract_type: string
+          created_at: string
+          description: string
+          id: string
+          level: string
+          location: string
+          requirements: string
+          salary_range: string | null
+          status: string
+          title: string
+          updated_at: string
+          work_mode: string
+        }
+        Insert: {
+          benefits?: string
+          company_id: string
+          contract_type?: string
+          created_at?: string
+          description?: string
+          id?: string
+          level?: string
+          location?: string
+          requirements?: string
+          salary_range?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          work_mode?: string
+        }
+        Update: {
+          benefits?: string
+          company_id?: string
+          contract_type?: string
+          created_at?: string
+          description?: string
+          id?: string
+          level?: string
+          location?: string
+          requirements?: string
+          salary_range?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          work_mode?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jobs_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          about: string | null
+          city: string | null
+          created_at: string
+          full_name: string
+          headline: string | null
+          id: string
+          linkedin_url: string | null
+          phone: string | null
+          resume_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          about?: string | null
+          city?: string | null
+          created_at?: string
+          full_name?: string
+          headline?: string | null
+          id: string
+          linkedin_url?: string | null
+          phone?: string | null
+          resume_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          about?: string | null
+          city?: string | null
+          created_at?: string
+          full_name?: string
+          headline?: string | null
+          id?: string
+          linkedin_url?: string | null
+          phone?: string | null
+          resume_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      company_can_view_candidate: {
+        Args: { _candidate_id: string; _company_id: string }
+        Returns: boolean
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      job_is_open: { Args: { _job_id: string }; Returns: boolean }
+      owns_job: {
+        Args: { _job_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "empresa" | "candidato"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +366,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["empresa", "candidato"],
+    },
   },
 } as const
