@@ -13,10 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCandidatoRouteImport } from './routes/_authenticated/candidato'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as VagasIndexRouteImport } from './routes/vagas/index'
 import { Route as VagasJobIdRouteImport } from './routes/vagas/$jobId'
 import { Route as AuthenticatedEmpresaIndexRouteImport } from './routes/_authenticated/empresa.index'
+import { Route as AuthenticatedEmpresaVagasJobIdRouteImport } from './routes/_authenticated/empresa.vagas.$jobId'
 import { Route as AuthenticatedEmpresaVagasNovaRouteImport } from './routes/_authenticated/empresa.vagas.nova'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,6 +39,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCandidatoRoute = AuthenticatedCandidatoRouteImport.update({
+  id: '/candidato',
+  path: '/candidato',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
@@ -59,6 +66,12 @@ const AuthenticatedEmpresaIndexRoute =
     path: '/empresa/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedEmpresaVagasJobIdRoute =
+  AuthenticatedEmpresaVagasJobIdRouteImport.update({
+    id: '/empresa/vagas/$jobId',
+    path: '/empresa/vagas/$jobId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEmpresaVagasNovaRoute =
   AuthenticatedEmpresaVagasNovaRouteImport.update({
     id: '/empresa/vagas/nova',
@@ -70,20 +83,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/candidato': typeof AuthenticatedCandidatoRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/vagas/$jobId': typeof VagasJobIdRoute
   '/vagas/': typeof VagasIndexRoute
   '/empresa/': typeof AuthenticatedEmpresaIndexRoute
+  '/empresa/vagas/$jobId': typeof AuthenticatedEmpresaVagasJobIdRoute
   '/empresa/vagas/nova': typeof AuthenticatedEmpresaVagasNovaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/candidato': typeof AuthenticatedCandidatoRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/vagas/$jobId': typeof VagasJobIdRoute
   '/vagas': typeof VagasIndexRoute
   '/empresa': typeof AuthenticatedEmpresaIndexRoute
+  '/empresa/vagas/$jobId': typeof AuthenticatedEmpresaVagasJobIdRoute
   '/empresa/vagas/nova': typeof AuthenticatedEmpresaVagasNovaRoute
 }
 export interface FileRoutesById {
@@ -92,10 +109,12 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/candidato': typeof AuthenticatedCandidatoRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/vagas/$jobId': typeof VagasJobIdRoute
   '/vagas/': typeof VagasIndexRoute
   '/_authenticated/empresa/': typeof AuthenticatedEmpresaIndexRoute
+  '/_authenticated/empresa/vagas/$jobId': typeof AuthenticatedEmpresaVagasJobIdRoute
   '/_authenticated/empresa/vagas/nova': typeof AuthenticatedEmpresaVagasNovaRoute
 }
 export interface FileRouteTypes {
@@ -104,20 +123,24 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/candidato'
     | '/painel'
     | '/vagas/$jobId'
     | '/vagas/'
     | '/empresa/'
+    | '/empresa/vagas/$jobId'
     | '/empresa/vagas/nova'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/candidato'
     | '/painel'
     | '/vagas/$jobId'
     | '/vagas'
     | '/empresa'
+    | '/empresa/vagas/$jobId'
     | '/empresa/vagas/nova'
   id:
     | '__root__'
@@ -125,10 +148,12 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/candidato'
     | '/_authenticated/painel'
     | '/vagas/$jobId'
     | '/vagas/'
     | '/_authenticated/empresa/'
+    | '/_authenticated/empresa/vagas/$jobId'
     | '/_authenticated/empresa/vagas/nova'
   fileRoutesById: FileRoutesById
 }
@@ -171,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/candidato': {
+      id: '/_authenticated/candidato'
+      path: '/candidato'
+      fullPath: '/candidato'
+      preLoaderRoute: typeof AuthenticatedCandidatoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
       path: '/painel'
@@ -199,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmpresaIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/empresa/vagas/$jobId': {
+      id: '/_authenticated/empresa/vagas/$jobId'
+      path: '/empresa/vagas/$jobId'
+      fullPath: '/empresa/vagas/$jobId'
+      preLoaderRoute: typeof AuthenticatedEmpresaVagasJobIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/empresa/vagas/nova': {
       id: '/_authenticated/empresa/vagas/nova'
       path: '/empresa/vagas/nova'
@@ -210,14 +249,18 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCandidatoRoute: typeof AuthenticatedCandidatoRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedEmpresaIndexRoute: typeof AuthenticatedEmpresaIndexRoute
+  AuthenticatedEmpresaVagasJobIdRoute: typeof AuthenticatedEmpresaVagasJobIdRoute
   AuthenticatedEmpresaVagasNovaRoute: typeof AuthenticatedEmpresaVagasNovaRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCandidatoRoute: AuthenticatedCandidatoRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedEmpresaIndexRoute: AuthenticatedEmpresaIndexRoute,
+  AuthenticatedEmpresaVagasJobIdRoute: AuthenticatedEmpresaVagasJobIdRoute,
   AuthenticatedEmpresaVagasNovaRoute: AuthenticatedEmpresaVagasNovaRoute,
 }
 
