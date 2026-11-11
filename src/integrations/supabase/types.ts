@@ -164,6 +164,7 @@ export type Database = {
           about: string | null
           city: string | null
           created_at: string
+          email: string | null
           full_name: string
           headline: string | null
           id: string
@@ -176,6 +177,7 @@ export type Database = {
           about?: string | null
           city?: string | null
           created_at?: string
+          email?: string | null
           full_name?: string
           headline?: string | null
           id: string
@@ -188,6 +190,7 @@ export type Database = {
           about?: string | null
           city?: string | null
           created_at?: string
+          email?: string | null
           full_name?: string
           headline?: string | null
           id?: string
