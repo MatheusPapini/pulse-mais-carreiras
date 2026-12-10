@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { JobCard } from "@/components/job-card";
+import { JobsUnavailable } from "@/components/jobs-unavailable";
 import { PageHero } from "@/components/page-hero";
 import { CONTRACT_TYPES, WORK_MODES } from "@/lib/labels";
 import { openJobsQuery } from "@/lib/jobs.queries";
@@ -29,10 +30,15 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/vagas/")({
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(
-      openJobsQuery({ q: deps.q, workMode: deps.modalidade, contractType: deps.contrato }),
-    ),
+  loader: async ({ context, deps }) => {
+    try {
+      await context.queryClient.ensureQueryData(
+        openJobsQuery({ q: deps.q, workMode: deps.modalidade, contractType: deps.contrato }),
+      );
+    } catch (error) {
+      console.error("Não foi possível carregar a lista de vagas:", error);
+    }
+  },
   head: () => ({
     meta: [
       { title: "Vagas abertas — Pulse Mais Vagas" },
@@ -57,9 +63,11 @@ const ALL = "todas";
 function JobsPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/vagas/" });
-  const { data: jobs } = useSuspenseQuery(
-    openJobsQuery({ q: search.q, workMode: search.modalidade, contractType: search.contrato }),
-  );
+  const jobsQuery = useQuery({
+    ...openJobsQuery({ q: search.q, workMode: search.modalidade, contractType: search.contrato }),
+    retry: false,
+  });
+  const jobs = jobsQuery.data ?? [];
   const [q, setQ] = useState(search.q ?? "");
 
   function submit(e: FormEvent) {
@@ -148,7 +156,9 @@ function JobsPage() {
           )}
         </div>
 
-        {jobs.length === 0 ? (
+        {jobsQuery.isError ? (
+          <JobsUnavailable onRetry={() => void jobsQuery.refetch()} />
+        ) : jobs.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-primary/25 p-14 text-center">
             <p className="text-lg font-semibold text-primary">Nenhuma vaga encontrada</p>
             <p className="mt-2 text-muted-foreground">

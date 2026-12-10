@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Briefcase, FileText, Search, Send, Sparkles, Users } from "lucide-react";
 import hero from "@/assets/hero-jovens.jpg";
 import { Button } from "@/components/ui/button";
 import { JobCard } from "@/components/job-card";
+import { JobsUnavailable } from "@/components/jobs-unavailable";
 import { PlusDecor } from "@/components/plus-decor";
 import { openJobsQuery } from "@/lib/jobs.queries";
 
@@ -27,12 +28,19 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(latest),
+  loader: async ({ context }) => {
+    try {
+      await context.queryClient.ensureQueryData(latest);
+    } catch (error) {
+      console.error("Não foi possível carregar as vagas recentes:", error);
+    }
+  },
   component: Home,
 });
 
 function Home() {
-  const { data: jobs } = useSuspenseQuery(latest);
+  const jobsQuery = useQuery({ ...latest, retry: false });
+  const jobs = jobsQuery.data ?? [];
 
   return (
     <>
@@ -160,7 +168,9 @@ function Home() {
               </Link>
             </Button>
           </div>
-          {jobs.length === 0 ? (
+          {jobsQuery.isError ? (
+            <JobsUnavailable onRetry={() => void jobsQuery.refetch()} />
+          ) : jobs.length === 0 ? (
             <div className="mt-10 rounded-3xl border border-dashed border-primary/25 bg-background p-12 text-center">
               <p className="text-lg font-semibold text-primary">Nenhuma vaga publicada ainda</p>
               <p className="mt-2 text-muted-foreground">
