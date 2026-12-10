@@ -22,7 +22,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Pulse Mais Vagas — oportunidades para jovens talentos" },
       {
         property: "og:description",
-        content: "Vagas de emprego que conectam jovens talentos a empresas que acreditam na diversidade.",
+        content:
+          "Vagas de emprego que conectam jovens talentos a empresas que acreditam na diversidade.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -82,7 +83,10 @@ function Home() {
       {/* Como funciona */}
       <section className="relative overflow-hidden py-20 md:py-28">
         <PlusDecor color="amarelo" className="absolute left-6 top-10 w-12 animate-float" />
-        <PlusDecor color="verde" className="absolute bottom-10 right-8 w-14 animate-float [animation-delay:1.5s]" />
+        <PlusDecor
+          color="verde"
+          className="absolute bottom-10 right-8 w-14 animate-float [animation-delay:1.5s]"
+        />
         <div className="container-page">
           <h2 className="max-w-xl text-3xl font-bold text-primary md:text-5xl">Como funciona</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -96,9 +100,21 @@ function Home() {
               </span>
               <ol className="mt-8 space-y-6">
                 {[
-                  { icon: Users, t: "Crie sua conta", d: "Cadastro com e-mail e senha, em menos de um minuto." },
-                  { icon: Search, t: "Encontre sua vaga", d: "Filtre por modalidade, contrato e cidade." },
-                  { icon: Send, t: "Candidate-se", d: "Envie sua mensagem e acompanhe o status no seu painel." },
+                  {
+                    icon: Users,
+                    t: "Crie sua conta",
+                    d: "Cadastro com e-mail e senha, em menos de um minuto.",
+                  },
+                  {
+                    icon: Search,
+                    t: "Encontre sua vaga",
+                    d: "Filtre por modalidade, contrato e cidade.",
+                  },
+                  {
+                    icon: Send,
+                    t: "Candidate-se",
+                    d: "Envie sua mensagem e acompanhe o status no seu painel.",
+                  },
                 ].map((s, i) => (
                   <li key={s.t} className="flex gap-4">
                     <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -127,9 +143,21 @@ function Home() {
               </span>
               <ol className="mt-8 space-y-6">
                 {[
-                  { icon: Users, t: "Cadastre sua empresa", d: "Acesso exclusivo com login e senha." },
-                  { icon: FileText, t: "Publique vagas", d: "Descreva a oportunidade, requisitos e benefícios." },
-                  { icon: Sparkles, t: "Conheça os talentos", d: "Veja quem se candidatou e atualize cada etapa." },
+                  {
+                    icon: Users,
+                    t: "Cadastre sua empresa",
+                    d: "Acesso exclusivo com login e senha.",
+                  },
+                  {
+                    icon: FileText,
+                    t: "Publique vagas",
+                    d: "Descreva a oportunidade, requisitos e benefícios.",
+                  },
+                  {
+                    icon: Sparkles,
+                    t: "Conheça os talentos",
+                    d: "Veja quem se candidatou e atualize cada etapa.",
+                  },
                 ].map((s, i) => (
                   <li key={s.t} className="flex gap-4">
                     <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-highlight text-highlight-foreground">
@@ -160,7 +188,9 @@ function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-3xl font-bold text-primary md:text-4xl">Vagas recentes</h2>
-              <p className="mt-2 text-muted-foreground">As oportunidades mais novas da plataforma.</p>
+              <p className="mt-2 text-muted-foreground">
+                As oportunidades mais novas da plataforma.
+              </p>
             </div>
             <Button asChild variant="outline">
               <Link to="/vagas">

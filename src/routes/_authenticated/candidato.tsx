@@ -24,7 +24,10 @@ export const Route = createFileRoute("/_authenticated/candidato")({
   head: () => ({
     meta: [
       { title: "Meu painel — Pulse Mais Vagas" },
-      { name: "description", content: "Acompanhe suas candidaturas e mantenha seu perfil atualizado." },
+      {
+        name: "description",
+        content: "Acompanhe suas candidaturas e mantenha seu perfil atualizado.",
+      },
     ],
   }),
   component: () => (
@@ -40,7 +43,11 @@ function useProfile() {
     queryKey: ["my-profile", user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase.from("profiles").select("*").eq("id", user!.id).single();
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user!.id)
+        .single();
       if (error) throw error;
       return data;
     },
@@ -64,14 +71,22 @@ function CandidateDashboard() {
       <div className="container-page py-10">
         <Tabs defaultValue={aba ?? "candidaturas"}>
           <TabsList className="h-12 rounded-full p-1">
-            <TabsTrigger value="candidaturas" className="rounded-full px-5">Minhas candidaturas</TabsTrigger>
-            <TabsTrigger value="perfil" className="rounded-full px-5">Meu perfil</TabsTrigger>
+            <TabsTrigger value="candidaturas" className="rounded-full px-5">
+              Minhas candidaturas
+            </TabsTrigger>
+            <TabsTrigger value="perfil" className="rounded-full px-5">
+              Meu perfil
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="candidaturas" className="mt-8">
             <MyApplications />
           </TabsContent>
           <TabsContent value="perfil" className="mt-8">
-            {profile.data ? <ProfileForm profile={profile.data} /> : <Skeleton className="h-80 w-full" />}
+            {profile.data ? (
+              <ProfileForm profile={profile.data} />
+            ) : (
+              <Skeleton className="h-80 w-full" />
+            )}
           </TabsContent>
         </Tabs>
       </div>
@@ -95,7 +110,9 @@ function MyApplications() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("applications")
-        .select("id, status, created_at, job_id, jobs(id, title, location, status, companies(name))")
+        .select(
+          "id, status, created_at, job_id, jobs(id, title, location, status, companies(name))",
+        )
         .eq("candidate_id", user!.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -117,13 +134,16 @@ function MyApplications() {
   });
 
   if (apps.isPending) return <Skeleton className="h-48 w-full rounded-2xl" />;
-  if (apps.isError) return <p className="text-destructive">Não foi possível carregar suas candidaturas.</p>;
+  if (apps.isError)
+    return <p className="text-destructive">Não foi possível carregar suas candidaturas.</p>;
 
   if (apps.data.length === 0) {
     return (
       <div className="rounded-3xl border border-dashed border-primary/25 p-14 text-center">
         <p className="text-lg font-semibold text-primary">Você ainda não se candidatou</p>
-        <p className="mt-2 text-muted-foreground">Explore as vagas abertas e dê o primeiro passo.</p>
+        <p className="mt-2 text-muted-foreground">
+          Explore as vagas abertas e dê o primeiro passo.
+        </p>
         <Button asChild className="mt-6">
           <Link to="/vagas">Ver vagas</Link>
         </Button>
@@ -143,7 +163,11 @@ function MyApplications() {
           >
             <div className="space-y-1">
               {job ? (
-                <Link to="/vagas/$jobId" params={{ jobId: job.id }} className="text-lg font-semibold text-primary hover:underline">
+                <Link
+                  to="/vagas/$jobId"
+                  params={{ jobId: job.id }}
+                  className="text-lg font-semibold text-primary hover:underline"
+                >
                   {job.title}
                 </Link>
               ) : (
@@ -232,47 +256,97 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (form.full_name.trim().length < 2) { toast.error("Informe seu nome"); return; }
+    if (form.full_name.trim().length < 2) {
+      toast.error("Informe seu nome");
+      return;
+    }
     save.mutate();
   }
 
-  const set = (k: keyof ReturnType<typeof initial>) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set =
+    (k: keyof ReturnType<typeof initial>) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <form onSubmit={submit} className="max-w-3xl space-y-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
+    <form
+      onSubmit={submit}
+      className="max-w-3xl space-y-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8"
+    >
       <p className="text-sm text-muted-foreground">
         As empresas veem estas informações quando você se candidata a uma vaga.
       </p>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor="p-name">Nome completo</Label>
-          <Input id="p-name" className="h-11 rounded-xl" value={form.full_name} onChange={set("full_name")} />
+          <Input
+            id="p-name"
+            className="h-11 rounded-xl"
+            value={form.full_name}
+            onChange={set("full_name")}
+          />
         </div>
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor="p-headline">Título profissional</Label>
-          <Input id="p-headline" className="h-11 rounded-xl" placeholder="Ex.: Estudante de Análise e Desenvolvimento de Sistemas" value={form.headline} onChange={set("headline")} />
+          <Input
+            id="p-headline"
+            className="h-11 rounded-xl"
+            placeholder="Ex.: Estudante de Análise e Desenvolvimento de Sistemas"
+            value={form.headline}
+            onChange={set("headline")}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="p-phone">Telefone / WhatsApp</Label>
-          <Input id="p-phone" className="h-11 rounded-xl" placeholder="(11) 90000-0000" value={form.phone} onChange={set("phone")} />
+          <Input
+            id="p-phone"
+            className="h-11 rounded-xl"
+            placeholder="(11) 90000-0000"
+            value={form.phone}
+            onChange={set("phone")}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="p-city">Cidade</Label>
-          <Input id="p-city" className="h-11 rounded-xl" placeholder="Ex.: São Paulo, SP" value={form.city} onChange={set("city")} />
+          <Input
+            id="p-city"
+            className="h-11 rounded-xl"
+            placeholder="Ex.: São Paulo, SP"
+            value={form.city}
+            onChange={set("city")}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="p-linkedin">LinkedIn</Label>
-          <Input id="p-linkedin" className="h-11 rounded-xl" placeholder="linkedin.com/in/seu-perfil" value={form.linkedin_url} onChange={set("linkedin_url")} />
+          <Input
+            id="p-linkedin"
+            className="h-11 rounded-xl"
+            placeholder="linkedin.com/in/seu-perfil"
+            value={form.linkedin_url}
+            onChange={set("linkedin_url")}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="p-resume">Link do currículo</Label>
-          <Input id="p-resume" className="h-11 rounded-xl" placeholder="Google Drive, portfólio..." value={form.resume_url} onChange={set("resume_url")} />
+          <Input
+            id="p-resume"
+            className="h-11 rounded-xl"
+            placeholder="Google Drive, portfólio..."
+            value={form.resume_url}
+            onChange={set("resume_url")}
+          />
         </div>
       </div>
       <div className="space-y-2">
         <Label htmlFor="p-about">Sobre você</Label>
-        <Textarea id="p-about" rows={5} className="rounded-xl" placeholder="Experiências, cursos, projetos e objetivos." value={form.about} onChange={set("about")} />
+        <Textarea
+          id="p-about"
+          rows={5}
+          className="rounded-xl"
+          placeholder="Experiências, cursos, projetos e objetivos."
+          value={form.about}
+          onChange={set("about")}
+        />
       </div>
       <div className="flex justify-end">
         <Button type="submit" disabled={save.isPending}>

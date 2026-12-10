@@ -72,7 +72,11 @@ export function SiteHeader() {
             <Link to="/vagas" className={navLinkClass}>
               Vagas
             </Link>
-            <Link to="/auth" search={{ modo: "cadastro", tipo: "empresa" }} className={navLinkClass}>
+            <Link
+              to="/auth"
+              search={{ modo: "cadastro", tipo: "empresa" }}
+              className={navLinkClass}
+            >
               Para empresas
             </Link>
             {ready && user ? (

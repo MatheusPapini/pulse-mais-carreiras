@@ -85,7 +85,10 @@ function ManageJob() {
     <>
       <PageHero eyebrow={j.status === "aberta" ? "Vaga aberta" : "Vaga encerrada"} title={j.title}>
         <div className="flex flex-wrap gap-3">
-          <Link to="/empresa" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground">
+          <Link
+            to="/empresa"
+            className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"
+          >
             <ArrowLeft className="size-4" /> Voltar ao painel
           </Link>
           {j.status === "aberta" && (
@@ -102,8 +105,12 @@ function ManageJob() {
       <div className="container-page py-10">
         <Tabs defaultValue="candidatos">
           <TabsList className="h-12 rounded-full p-1">
-            <TabsTrigger value="candidatos" className="rounded-full px-5">Candidatos</TabsTrigger>
-            <TabsTrigger value="editar" className="rounded-full px-5">Editar vaga</TabsTrigger>
+            <TabsTrigger value="candidatos" className="rounded-full px-5">
+              Candidatos
+            </TabsTrigger>
+            <TabsTrigger value="editar" className="rounded-full px-5">
+              Editar vaga
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="candidatos" className="mt-8">
             <Applicants jobId={j.id} />
@@ -176,13 +183,16 @@ function Applicants({ jobId }: { jobId: string }) {
   });
 
   if (apps.isPending) return <Skeleton className="h-48 w-full rounded-2xl" />;
-  if (apps.isError) return <p className="text-destructive">Não foi possível carregar as candidaturas.</p>;
+  if (apps.isError)
+    return <p className="text-destructive">Não foi possível carregar as candidaturas.</p>;
 
   if (apps.data.length === 0) {
     return (
       <div className="rounded-3xl border border-dashed border-primary/25 p-14 text-center">
         <p className="text-lg font-semibold text-primary">Nenhuma candidatura ainda</p>
-        <p className="mt-2 text-muted-foreground">Assim que alguém se candidatar, aparecerá aqui.</p>
+        <p className="mt-2 text-muted-foreground">
+          Assim que alguém se candidatar, aparecerá aqui.
+        </p>
       </div>
     );
   }
@@ -193,7 +203,10 @@ function Applicants({ jobId }: { jobId: string }) {
         const p = a.profiles;
         const status = a.status as ApplicationStatus;
         return (
-          <article key={a.id} className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-card">
+          <article
+            key={a.id}
+            className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-card"
+          >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="flex size-12 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
@@ -209,7 +222,10 @@ function Applicants({ jobId }: { jobId: string }) {
 
             <div className="grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
               {p?.email && (
-                <a href={`mailto:${p.email}`} className="flex items-center gap-2 hover:text-primary">
+                <a
+                  href={`mailto:${p.email}`}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
                   <Mail className="size-4" /> {p.email}
                 </a>
               )}
@@ -224,12 +240,22 @@ function Applicants({ jobId }: { jobId: string }) {
                 </span>
               )}
               {p?.linkedin_url && (
-                <a href={p.linkedin_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary">
+                <a
+                  href={p.linkedin_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 hover:text-primary"
+                >
                   <Linkedin className="size-4" /> LinkedIn
                 </a>
               )}
               {p?.resume_url && (
-                <a href={p.resume_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary">
+                <a
+                  href={p.resume_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 hover:text-primary"
+                >
                   <FileText className="size-4" /> Currículo
                 </a>
               )}
@@ -246,7 +272,12 @@ function Applicants({ jobId }: { jobId: string }) {
               <span className="text-xs text-muted-foreground">
                 Candidatou-se em {format(new Date(a.created_at), "dd/MM/yyyy", { locale: ptBR })}
               </span>
-              <Select value={status} onValueChange={(v) => setStatus.mutate({ id: a.id, status: v as ApplicationStatus })}>
+              <Select
+                value={status}
+                onValueChange={(v) =>
+                  setStatus.mutate({ id: a.id, status: v as ApplicationStatus })
+                }
+              >
                 <SelectTrigger className="h-9 w-48 rounded-full" aria-label="Alterar status">
                   <SelectValue />
                 </SelectTrigger>

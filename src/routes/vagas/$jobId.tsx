@@ -2,7 +2,15 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ArrowLeft, Building2, CalendarDays, CheckCircle2, Globe, MapPin, Wallet } from "lucide-react";
+import {
+  ArrowLeft,
+  Building2,
+  CalendarDays,
+  CheckCircle2,
+  Globe,
+  MapPin,
+  Wallet,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +31,9 @@ export const Route = createFileRoute("/vagas/$jobId")({
     return { title: job.title, company: job.companies?.name ?? "" };
   },
   head: ({ loaderData }) => {
-    const title = loaderData ? `${loaderData.title} · ${loaderData.company} — Pulse Mais Vagas` : "Vaga — Pulse Mais Vagas";
+    const title = loaderData
+      ? `${loaderData.title} · ${loaderData.company} — Pulse Mais Vagas`
+      : "Vaga — Pulse Mais Vagas";
     const description = loaderData
       ? `Candidate-se à vaga ${loaderData.title} na ${loaderData.company} pela Pulse Mais Vagas.`
       : "Detalhes da vaga na Pulse Mais Vagas.";
@@ -52,7 +62,10 @@ export const Route = createFileRoute("/vagas/$jobId")({
 
 function TextBlock({ title, text }: { title: string; text: string }) {
   if (!text.trim()) return null;
-  const lines = text.split("\n").map((l) => l.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
+  const lines = text
+    .split("\n")
+    .map((l) => l.replace(/^[-•*]\s*/, "").trim())
+    .filter(Boolean);
   const isList = lines.length > 1 && lines.every((l) => l.length < 160);
   return (
     <section className="space-y-3">
@@ -83,7 +96,10 @@ function JobPage() {
       <section className="relative overflow-hidden bg-navy-gradient text-primary-foreground">
         <PlusDecor color="amarelo" className="absolute right-10 top-8 w-12 animate-float" />
         <div className="container-page relative py-12 md:py-16">
-          <Link to="/vagas" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground">
+          <Link
+            to="/vagas"
+            className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"
+          >
             <ArrowLeft className="size-4" /> Todas as vagas
           </Link>
           <h1 className="mt-5 max-w-3xl text-3xl font-bold md:text-5xl">{job.title}</h1>
@@ -108,7 +124,10 @@ function JobPage() {
             <Badge variant="success" className="bg-success text-success-foreground">
               {label(CONTRACT_TYPES, job.contract_type)}
             </Badge>
-            <Badge variant="outline" className="border-primary-foreground/40 text-primary-foreground">
+            <Badge
+              variant="outline"
+              className="border-primary-foreground/40 text-primary-foreground"
+            >
               {label(WORK_MODES, job.work_mode)}
             </Badge>
           </div>
@@ -123,7 +142,9 @@ function JobPage() {
           {job.companies?.description && (
             <section className="rounded-2xl bg-muted p-6">
               <h2 className="text-lg font-semibold text-primary">Sobre a {job.companies.name}</h2>
-              <p className="mt-2 whitespace-pre-line text-muted-foreground">{job.companies.description}</p>
+              <p className="mt-2 whitespace-pre-line text-muted-foreground">
+                {job.companies.description}
+              </p>
               {job.companies.website && (
                 <a
                   href={job.companies.website}
@@ -179,9 +200,11 @@ function ApplyBox({ jobId }: { jobId: string }) {
 
   const apply = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase
-        .from("applications")
-        .insert({ job_id: jobId, candidate_id: user!.id, cover_letter: message.trim().slice(0, 3000) });
+      const { error } = await supabase.from("applications").insert({
+        job_id: jobId,
+        candidate_id: user!.id,
+        cover_letter: message.trim().slice(0, 3000),
+      });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -190,7 +213,11 @@ function ApplyBox({ jobId }: { jobId: string }) {
       queryClient.invalidateQueries({ queryKey: ["my-applications"] });
     },
     onError: (e: { code?: string; message?: string }) => {
-      toast.error(e.code === "23505" ? "Você já se candidatou a esta vaga." : "Não foi possível enviar sua candidatura.");
+      toast.error(
+        e.code === "23505"
+          ? "Você já se candidatou a esta vaga."
+          : "Não foi possível enviar sua candidatura.",
+      );
     },
   });
 
@@ -209,7 +236,10 @@ function ApplyBox({ jobId }: { jobId: string }) {
           </Link>
         </Button>
         <Button asChild variant="outline" className="w-full">
-          <Link to="/auth" search={{ redirect: `/vagas/${jobId}`, tipo: "candidato", modo: "cadastro" }}>
+          <Link
+            to="/auth"
+            search={{ redirect: `/vagas/${jobId}`, tipo: "candidato", modo: "cadastro" }}
+          >
             Criar conta grátis
           </Link>
         </Button>
@@ -262,9 +292,22 @@ function ApplyBox({ jobId }: { jobId: string }) {
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        A empresa verá os dados do seu perfil. <Link to="/candidato" search={{ aba: "perfil" }} className="font-medium text-primary underline">Revisar perfil</Link>
+        A empresa verá os dados do seu perfil.{" "}
+        <Link
+          to="/candidato"
+          search={{ aba: "perfil" }}
+          className="font-medium text-primary underline"
+        >
+          Revisar perfil
+        </Link>
       </p>
-      <Button type="submit" size="lg" variant="success" className="w-full" disabled={apply.isPending}>
+      <Button
+        type="submit"
+        size="lg"
+        variant="success"
+        className="w-full"
+        disabled={apply.isPending}
+      >
         {apply.isPending ? "Enviando..." : "Enviar candidatura"}
       </Button>
     </form>

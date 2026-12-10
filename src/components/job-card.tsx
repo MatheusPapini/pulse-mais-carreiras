@@ -36,8 +36,7 @@ export function JobCard({ job }: { job: JobListItem }) {
         <Badge variant="highlight">{label(LEVELS, job.level)}</Badge>
       </div>
       <p className="text-xs text-muted-foreground">
-        Publicada{" "}
-        {formatDistanceToNow(new Date(job.created_at), { addSuffix: true, locale: ptBR })}
+        Publicada {formatDistanceToNow(new Date(job.created_at), { addSuffix: true, locale: ptBR })}
       </p>
     </Link>
   );

@@ -6,7 +6,14 @@ export function SiteFooter() {
     <footer className="bg-navy-gradient text-primary-foreground">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
-          <img src={logo} alt="Pulse Mais" width={180} height={56} className="h-12 w-auto" loading="lazy" />
+          <img
+            src={logo}
+            alt="Pulse Mais"
+            width={180}
+            height={56}
+            className="h-12 w-auto"
+            loading="lazy"
+          />
           <p className="max-w-sm text-sm leading-relaxed text-primary-foreground/75">
             Conectamos jovens talentos de baixa renda a empresas que acreditam no poder da
             diversidade e da tecnologia.
@@ -23,7 +30,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link to="/auth" search={{ modo: "cadastro", tipo: "candidato" }} className="hover:text-primary-foreground">
+              <Link
+                to="/auth"
+                search={{ modo: "cadastro", tipo: "candidato" }}
+                className="hover:text-primary-foreground"
+              >
                 Criar meu perfil
               </Link>
             </li>
@@ -35,7 +46,11 @@ export function SiteFooter() {
           </h3>
           <ul className="space-y-2.5 text-sm text-primary-foreground/80">
             <li>
-              <Link to="/auth" search={{ modo: "cadastro", tipo: "empresa" }} className="hover:text-primary-foreground">
+              <Link
+                to="/auth"
+                search={{ modo: "cadastro", tipo: "empresa" }}
+                className="hover:text-primary-foreground"
+              >
                 Cadastrar empresa
               </Link>
             </li>

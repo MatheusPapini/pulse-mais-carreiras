@@ -30,7 +30,10 @@ function NewJob() {
   return (
     <>
       <PageHero eyebrow="Nova vaga" title="Publicar uma oportunidade">
-        <Link to="/empresa" className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground">
+        <Link
+          to="/empresa"
+          className="inline-flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-primary-foreground"
+        >
           <ArrowLeft className="size-4" /> Voltar ao painel
         </Link>
       </PageHero>
@@ -41,7 +44,11 @@ function NewJob() {
             onSubmit={async (values) => {
               const { data, error } = await supabase
                 .from("jobs")
-                .insert({ ...values, salary_range: values.salary_range || null, company_id: user!.id })
+                .insert({
+                  ...values,
+                  salary_range: values.salary_range || null,
+                  company_id: user!.id,
+                })
                 .select("id")
                 .single();
               if (error) {

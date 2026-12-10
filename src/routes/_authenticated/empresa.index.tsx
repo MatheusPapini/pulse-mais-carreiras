@@ -51,7 +51,11 @@ function useCompany() {
     queryKey: ["my-company", user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await supabase.from("companies").select("*").eq("id", user!.id).single();
+      const { data, error } = await supabase
+        .from("companies")
+        .select("*")
+        .eq("id", user!.id)
+        .single();
       if (error) throw error;
       return data;
     },
@@ -74,14 +78,22 @@ function CompanyDashboard() {
       <div className="container-page py-10">
         <Tabs defaultValue={aba ?? "vagas"}>
           <TabsList className="h-12 rounded-full p-1">
-            <TabsTrigger value="vagas" className="rounded-full px-5">Minhas vagas</TabsTrigger>
-            <TabsTrigger value="perfil" className="rounded-full px-5">Perfil da empresa</TabsTrigger>
+            <TabsTrigger value="vagas" className="rounded-full px-5">
+              Minhas vagas
+            </TabsTrigger>
+            <TabsTrigger value="perfil" className="rounded-full px-5">
+              Perfil da empresa
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="vagas" className="mt-8">
             <JobsList />
           </TabsContent>
           <TabsContent value="perfil" className="mt-8">
-            {company.data ? <CompanyProfileForm company={company.data} /> : <Skeleton className="h-80 w-full" />}
+            {company.data ? (
+              <CompanyProfileForm company={company.data} />
+            ) : (
+              <Skeleton className="h-80 w-full" />
+            )}
           </TabsContent>
         </Tabs>
       </div>
@@ -98,7 +110,9 @@ function JobsList() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("jobs")
-        .select("id, title, status, work_mode, contract_type, location, created_at, applications(count)")
+        .select(
+          "id, title, status, work_mode, contract_type, location, created_at, applications(count)",
+        )
         .eq("company_id", user!.id)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -133,7 +147,8 @@ function JobsList() {
   });
 
   if (jobs.isPending) return <Skeleton className="h-48 w-full rounded-2xl" />;
-  if (jobs.isError) return <p className="text-destructive">Não foi possível carregar suas vagas.</p>;
+  if (jobs.isError)
+    return <p className="text-destructive">Não foi possível carregar suas vagas.</p>;
 
   const total = jobs.data.length;
   const open = jobs.data.filter((j) => j.status === "aberta").length;
@@ -144,13 +159,20 @@ function JobsList() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat icon={<Briefcase />} label="Vagas publicadas" value={total} />
         <Stat icon={<Eye />} label="Vagas abertas" value={open} accent="success" />
-        <Stat icon={<Users />} label="Candidaturas recebidas" value={applicants} accent="highlight" />
+        <Stat
+          icon={<Users />}
+          label="Candidaturas recebidas"
+          value={applicants}
+          accent="highlight"
+        />
       </div>
 
       {total === 0 ? (
         <div className="rounded-3xl border border-dashed border-primary/25 p-14 text-center">
           <p className="text-lg font-semibold text-primary">Você ainda não publicou vagas</p>
-          <p className="mt-2 text-muted-foreground">Publique a primeira e comece a receber candidaturas.</p>
+          <p className="mt-2 text-muted-foreground">
+            Publique a primeira e comece a receber candidaturas.
+          </p>
           <Button asChild className="mt-6">
             <Link to="/empresa/vagas/nova">
               <Plus /> Publicar vaga
@@ -180,8 +202,12 @@ function JobsList() {
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {job.location} · {label(WORK_MODES, job.work_mode)} · {label(CONTRACT_TYPES, job.contract_type)} ·{" "}
-                    {formatDistanceToNow(new Date(job.created_at), { addSuffix: true, locale: ptBR })}
+                    {job.location} · {label(WORK_MODES, job.work_mode)} ·{" "}
+                    {label(CONTRACT_TYPES, job.contract_type)} ·{" "}
+                    {formatDistanceToNow(new Date(job.created_at), {
+                      addSuffix: true,
+                      locale: ptBR,
+                    })}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -195,7 +221,10 @@ function JobsList() {
                     variant="outline"
                     disabled={toggle.isPending}
                     onClick={() =>
-                      toggle.mutate({ id: job.id, status: job.status === "aberta" ? "encerrada" : "aberta" })
+                      toggle.mutate({
+                        id: job.id,
+                        status: job.status === "aberta" ? "encerrada" : "aberta",
+                      })
                     }
                   >
                     {job.status === "aberta" ? "Encerrar" : "Reabrir"}
@@ -210,12 +239,15 @@ function JobsList() {
                       <AlertDialogHeader>
                         <AlertDialogTitle>Excluir esta vaga?</AlertDialogTitle>
                         <AlertDialogDescription>
-                          A vaga e todas as candidaturas recebidas serão apagadas. Prefira "Encerrar" se quiser manter o histórico.
+                          A vaga e todas as candidaturas recebidas serão apagadas. Prefira
+                          "Encerrar" se quiser manter o histórico.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => remove.mutate(job.id)}>Excluir</AlertDialogAction>
+                        <AlertDialogAction onClick={() => remove.mutate(job.id)}>
+                          Excluir
+                        </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -248,7 +280,11 @@ function Stat({
         : "bg-secondary text-primary";
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-card">
-      <div className={`flex size-12 items-center justify-center rounded-xl [&_svg]:size-6 ${iconClass}`}>{icon}</div>
+      <div
+        className={`flex size-12 items-center justify-center rounded-xl [&_svg]:size-6 ${iconClass}`}
+      >
+        {icon}
+      </div>
       <div>
         <p className="text-2xl font-bold text-primary">{value}</p>
         <p className="text-sm text-muted-foreground">{label}</p>
@@ -309,16 +345,25 @@ function CompanyProfileForm({ company }: { company: Company }) {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (form.name.trim().length < 2) { toast.error("Informe o nome da empresa"); return; }
+    if (form.name.trim().length < 2) {
+      toast.error("Informe o nome da empresa");
+      return;
+    }
     save.mutate();
   }
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set =
+    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <form onSubmit={submit} className="max-w-3xl space-y-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8">
-      <p className="text-sm text-muted-foreground">Essas informações aparecem para os candidatos nas suas vagas.</p>
+    <form
+      onSubmit={submit}
+      className="max-w-3xl space-y-5 rounded-3xl border border-border bg-card p-6 shadow-card md:p-8"
+    >
+      <p className="text-sm text-muted-foreground">
+        Essas informações aparecem para os candidatos nas suas vagas.
+      </p>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor="c-name">Nome da empresa</Label>
@@ -326,20 +371,44 @@ function CompanyProfileForm({ company }: { company: Company }) {
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-sector">Setor</Label>
-          <Input id="c-sector" className="h-11 rounded-xl" placeholder="Ex.: Tecnologia" value={form.sector} onChange={set("sector")} />
+          <Input
+            id="c-sector"
+            className="h-11 rounded-xl"
+            placeholder="Ex.: Tecnologia"
+            value={form.sector}
+            onChange={set("sector")}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="c-city">Cidade</Label>
-          <Input id="c-city" className="h-11 rounded-xl" placeholder="Ex.: São Paulo, SP" value={form.city} onChange={set("city")} />
+          <Input
+            id="c-city"
+            className="h-11 rounded-xl"
+            placeholder="Ex.: São Paulo, SP"
+            value={form.city}
+            onChange={set("city")}
+          />
         </div>
         <div className="space-y-2 md:col-span-2">
           <Label htmlFor="c-site">Site</Label>
-          <Input id="c-site" className="h-11 rounded-xl" placeholder="www.suaempresa.com.br" value={form.website} onChange={set("website")} />
+          <Input
+            id="c-site"
+            className="h-11 rounded-xl"
+            placeholder="www.suaempresa.com.br"
+            value={form.website}
+            onChange={set("website")}
+          />
         </div>
       </div>
       <div className="space-y-2">
         <Label htmlFor="c-desc">Sobre a empresa</Label>
-        <Textarea id="c-desc" rows={5} className="rounded-xl" value={form.description} onChange={set("description")} />
+        <Textarea
+          id="c-desc"
+          rows={5}
+          className="rounded-xl"
+          value={form.description}
+          onChange={set("description")}
+        />
       </div>
       <div className="flex justify-end">
         <Button type="submit" disabled={save.isPending}>

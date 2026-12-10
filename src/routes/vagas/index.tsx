@@ -44,7 +44,8 @@ export const Route = createFileRoute("/vagas/")({
       { title: "Vagas abertas — Pulse Mais Vagas" },
       {
         name: "description",
-        content: "Explore vagas de emprego para jovens talentos: estágio, júnior, CLT, remoto e mais.",
+        content:
+          "Explore vagas de emprego para jovens talentos: estágio, júnior, CLT, remoto e mais.",
       },
       { property: "og:title", content: "Vagas abertas — Pulse Mais Vagas" },
       {
@@ -97,10 +98,15 @@ function JobsPage() {
           <Select
             value={search.modalidade ?? ALL}
             onValueChange={(v) =>
-              navigate({ search: (s) => ({ ...s, modalidade: v === ALL ? undefined : (v as never) }) })
+              navigate({
+                search: (s) => ({ ...s, modalidade: v === ALL ? undefined : (v as never) }),
+              })
             }
           >
-            <SelectTrigger aria-label="Modalidade" className="h-12 rounded-xl border-0 bg-muted text-foreground">
+            <SelectTrigger
+              aria-label="Modalidade"
+              className="h-12 rounded-xl border-0 bg-muted text-foreground"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -115,10 +121,15 @@ function JobsPage() {
           <Select
             value={search.contrato ?? ALL}
             onValueChange={(v) =>
-              navigate({ search: (s) => ({ ...s, contrato: v === ALL ? undefined : (v as never) }) })
+              navigate({
+                search: (s) => ({ ...s, contrato: v === ALL ? undefined : (v as never) }),
+              })
             }
           >
-            <SelectTrigger aria-label="Tipo de contrato" className="h-12 rounded-xl border-0 bg-muted text-foreground">
+            <SelectTrigger
+              aria-label="Tipo de contrato"
+              className="h-12 rounded-xl border-0 bg-muted text-foreground"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

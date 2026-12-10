@@ -146,15 +146,30 @@ export function JobForm({
         </div>
         <div className="space-y-2">
           <Label htmlFor="work_mode">Modalidade</Label>
-          <OptionSelect id="work_mode" value={values.work_mode} onChange={(v) => set("work_mode", v as JobFormValues["work_mode"])} options={WORK_MODES} />
+          <OptionSelect
+            id="work_mode"
+            value={values.work_mode}
+            onChange={(v) => set("work_mode", v as JobFormValues["work_mode"])}
+            options={WORK_MODES}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="contract_type">Tipo de contrato</Label>
-          <OptionSelect id="contract_type" value={values.contract_type} onChange={(v) => set("contract_type", v as JobFormValues["contract_type"])} options={CONTRACT_TYPES} />
+          <OptionSelect
+            id="contract_type"
+            value={values.contract_type}
+            onChange={(v) => set("contract_type", v as JobFormValues["contract_type"])}
+            options={CONTRACT_TYPES}
+          />
         </div>
         <div className="space-y-2">
           <Label htmlFor="level">Nível</Label>
-          <OptionSelect id="level" value={values.level} onChange={(v) => set("level", v as JobFormValues["level"])} options={LEVELS} />
+          <OptionSelect
+            id="level"
+            value={values.level}
+            onChange={(v) => set("level", v as JobFormValues["level"])}
+            options={LEVELS}
+          />
         </div>
         {showStatus && (
           <div className="space-y-2">

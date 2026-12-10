@@ -89,7 +89,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Vagas de emprego que conectam jovens talentos a empresas." },
       { name: "author", content: "Pulse Mais" },
       { property: "og:title", content: "Pulse Mais Vagas" },
-      { property: "og:description", content: "Vagas de emprego que conectam jovens talentos a empresas." },
+      {
+        property: "og:description",
+        content: "Vagas de emprego que conectam jovens talentos a empresas.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

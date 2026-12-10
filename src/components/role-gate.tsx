@@ -18,7 +18,9 @@ export function RoleGate({ role, children }: { role: AppRole; children: ReactNod
   if (auth.role !== role) {
     return (
       <div className="container-page flex flex-col items-center gap-4 py-24 text-center">
-        <h1 className="text-2xl font-bold text-primary">Esta área não é para o seu tipo de conta</h1>
+        <h1 className="text-2xl font-bold text-primary">
+          Esta área não é para o seu tipo de conta
+        </h1>
         <p className="max-w-md text-muted-foreground">
           {role === "empresa"
             ? "Somente contas de empresa podem publicar e gerenciar vagas."
